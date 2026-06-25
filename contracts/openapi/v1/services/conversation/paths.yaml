@@ -1,0 +1,30 @@
+manage-conversations:
+  post: 
+    summary: Criar Conversa
+    tags:
+      - conversas
+    
+    security:
+      - BearerAuth: []
+
+    requestBody:
+      required: true 
+      content: 
+        application/json: 
+          schema:
+            $ref: "./schemas/ConversationCreate.yaml" 
+
+    responses:
+      "201":
+        description: created
+        content:
+          application/json:
+            $ref: "./schemas/ConversationInfo.yaml"  
+      "400":
+        description: Bad Request
+
+      "401":
+        description: Unauthorized
+
+      "500":
+        description: Internal Server Error

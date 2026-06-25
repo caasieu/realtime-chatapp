@@ -1,0 +1,16 @@
+# MessageDetails.yaml
+
+allOf:
+
+  - $ref: "./Message.yaml"
+
+  - type: object
+
+    required:
+      - dateCreated
+
+    properties:
+
+      dateCreated:
+        type: string
+        format: date-time

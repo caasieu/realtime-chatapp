@@ -1,0 +1,14 @@
+type: object
+description: estrutura do usuario a ser retornado 
+      
+properties:
+  username:
+    type: string
+  
+  email:
+    type: string 
+        
+example:
+  username: isaacluciano1 
+  email: isaacluciano1@gmail.com
+

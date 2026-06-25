@@ -1,0 +1,17 @@
+type: object
+description: estrutura da conversa a ser criada 
+
+required: 
+  - participants
+      
+properties:
+
+  participants:
+    type: array
+
+    items:
+      type: string
+  
+participants:
+  - johndoe
+  - isaacluciano1

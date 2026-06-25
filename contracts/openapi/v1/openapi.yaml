@@ -1,0 +1,44 @@
+openapi: 3.1.0 
+info:
+  title: "ChatApp - Chizo"
+  description: |
+    Contrato para versão base (v1) da ChatApp Chizo 
+  contact:
+    name: Caasieu
+  version: "v1"
+
+
+tags:
+  - name: autenticação
+    description: rotas para autenticação de usuário
+  - name: usuário 
+    description: rotas sobre usuários
+  - name: conversas
+    description: rotas para conversas
+  - name: mensagens
+    description: rotas para mensagens em uma conversa 
+    
+paths:
+  /auth/register:
+    $ref: "./services/auth/paths.yaml#/register"
+
+  /auth/login:
+    $ref: "./services/auth/paths.yaml#/login"
+  
+  /users/{username}:
+    $ref: "./services/user/paths.yaml#/user"
+  
+  /conversations:
+    $ref: "./services/conversation/paths.yaml#/manage-conversations"
+
+  /conversations/{conversationId}/messages:
+    $ref: "./services/messaging/paths.yaml#/conversation-messages"
+
+
+components:
+  securitySchemes:
+
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

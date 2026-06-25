@@ -1,0 +1,19 @@
+type: object
+description: estrutura do usuario a ser logado 
+
+required: 
+  - email 
+  - password
+      
+properties:
+  
+  email:
+    type: string 
+
+  password:
+    type: string 
+        
+example:
+  email: isaacluciano1@gmail.com
+  password: "minha_senha!23"
+

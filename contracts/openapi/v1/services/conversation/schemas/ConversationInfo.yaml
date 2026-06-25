@@ -1,0 +1,14 @@
+type: object
+description: estrutura de informações da conversa
+
+properties:
+  conversationId:
+    type: string 
+
+  dateCreated:
+    type: string
+
+example:
+  conversationId: "0222222222" 
+  dateCreated: "04/06/2026"
+

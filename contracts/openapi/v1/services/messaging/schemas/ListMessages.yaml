@@ -1,0 +1,39 @@
+type: object
+description: estrutura da lista de mensagens na conversa
+
+required:
+- conversationId
+- participants
+- messages
+
+properties:
+  conversationId:
+    type: string 
+
+  participants: 
+    type: array
+
+    items:
+      type: string
+
+  messages: 
+    type: array
+
+    items:
+      $ref: "./MessageDetails.yaml" 
+      
+example:
+  conversationId: "0222222222" 
+  participants:
+    - "johndoe"
+    - "isaacluciano1"
+
+  messages: 
+    - senderId: johndoe
+      content: "Olá, tudo bem?"
+      dateCreated: 09/06/2026
+
+    - senderId: isaacluciano1
+      content: "Tudo e com vc?"
+      dateCreated: 09/06/2026
+

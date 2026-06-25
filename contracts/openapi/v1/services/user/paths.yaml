@@ -1,0 +1,32 @@
+user:
+  get: 
+    summary: dados do usuário por username
+    tags:
+      - usuário
+
+    security:
+      - BearerAuth: []
+
+    parameters:
+      - name: username 
+        in: path 
+        description: username do perfil a ser retornado
+        required: true 
+        schema:
+          type: string 
+          example: isaacluciano1
+
+    responses:
+      "200":
+        description: success
+        content:
+        application/json:
+          $ref: "./schemas/UserProfile.yaml" 
+      "400":
+        description: Bad Request
+
+      "401":
+        description: Unauthorized
+
+      "500":
+        description: Internal Server Error

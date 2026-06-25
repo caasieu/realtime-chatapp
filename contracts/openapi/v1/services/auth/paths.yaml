@@ -1,0 +1,59 @@
+register:
+  post: 
+    summary: cadastrar um usuário
+    tags:
+      - autenticação
+
+    requestBody:
+      required: true 
+      content: 
+        application/json: 
+          schema:
+            $ref: "./schemas/AuthRegisterUser.yaml" 
+
+    responses:
+      "201":
+        description: created
+        content: 
+          application/json: 
+            schema:
+              $ref: "./schemas/AuthRegisterResponse.yaml" 
+      "400":
+        description: Bad Request
+
+      "401":
+        description: Unauthorized
+
+      "500":
+        description: Internal Server Error
+
+
+login:
+  post:
+    summary: iniciar sessão
+    tags:
+      - autenticação
+
+    requestBody:
+      required: true 
+      content: 
+        application/json: 
+          schema:
+            $ref: "./schemas/AuthLoginUser.yaml" 
+
+    responses:
+      "200":
+        description: Logged
+        content: 
+          application/json: 
+            schema:
+              $ref: "./schemas/AuthLoginResponse.yaml"  
+      "400":
+        description: Bad Request
+
+      "401":
+        description: Unauthorized
+
+      "500":
+        description: Internal Server Error
+

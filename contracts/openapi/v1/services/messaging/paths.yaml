@@ -1,0 +1,75 @@
+conversation-messages: 
+  post: 
+    summary: adicionar mensagem à Conversa
+    tags:
+      - mensagens
+
+    security:
+      - BearerAuth: []
+
+    parameters:
+      - name: conversationId 
+        in: path 
+        description: id da conversa 
+        required: true 
+        schema: 
+          type: string 
+          example: "0222222222"
+
+
+    requestBody:
+      required: true 
+      content: 
+        application/json: 
+          schema:
+            $ref: "./schemas/SendMessage.yaml" 
+
+    responses:
+      "201":
+        description: created
+        content:
+          application/json:
+            schema:
+              $ref: "./schemas/MessageDetails.yaml"
+        
+      "400":
+        description: Bad Request
+
+      "401":
+        description: Unauthorized
+
+      "500":
+        description: Internal Server Error
+
+  get: 
+    summary: lista de mensagens na conversa
+    tags:
+      - mensagens
+
+    security:
+      - BearerAuth: []
+
+    parameters:
+      - name: conversationId 
+        in: path 
+        description: id da conversa
+        required: true 
+        schema:
+          type: string 
+          example: "0222222222"
+
+    responses:
+      "200":
+        description: success
+        content:
+          application/json:
+            schema: 
+              $ref: "./schemas/ListMessages.yaml"   
+      "400":
+        description: Bad Request
+
+      "401":
+        description: Unauthorized
+
+      "500":
+        description: Internal Server Error

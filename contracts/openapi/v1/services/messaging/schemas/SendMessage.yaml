@@ -1,0 +1,19 @@
+type: object
+description: estrutura da mensagem a ser enviada
+
+required: 
+  - conversationId 
+  - senderId 
+  - content
+      
+properties:
+  conversationId:
+    type: string 
+
+  $ref: "./Message.yaml"
+
+example: 
+  conversationId: "0222222222"
+  senderId: johndoe
+  content: "Olá, tudo bem?"
+

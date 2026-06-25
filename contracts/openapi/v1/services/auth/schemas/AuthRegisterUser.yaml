@@ -1,0 +1,27 @@
+type: object
+description: estrutura do usuario a ser cadastrado 
+
+required: 
+  - username
+  - email 
+  - password
+      
+properties:
+  username:
+    type: string
+    minLength: 3
+    maxLength: 30
+  
+  email:
+    type: string
+    format: email
+
+  password:
+    type: string 
+    minLength: 4
+        
+example:
+  username: isaacluciano1 
+  email: isaacluciano1@gmail.com
+  password: "minha_senha!23"
+
